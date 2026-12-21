@@ -1,1 +1,832 @@
+/* ============================================================
+   DARK MODE — DESIGN SYSTEM v4
+   Структура HTML не меняется
+   ============================================================ */
 
+:root {
+    /* фон и поверхности */
+    --bg-0: #0a0c14;
+    --bg-1: #10131f;
+    --bg-2: #161a2a;
+    --surface: rgba(22, 26, 42, .72);
+    --surface-solid: #161a2a;
+
+    /* текст */
+    --ink: #f2f4fb;
+    --ink-2: #c9cee0;
+    --soft: #9aa2bd;
+    --muted: #6b7390;
+
+    /* линии */
+    --line: rgba(255, 255, 255, .08);
+    --line-2: rgba(255, 255, 255, .14);
+
+    /* акценты */
+    --accent: #7c5cff;
+    --accent-2: #4dd4ff;
+    --accent-3: #ff5a7a;
+    --accent-soft: rgba(124, 92, 255, .14);
+
+    /* геометрия */
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+
+    /* тени */
+    --sh-1: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .35);
+    --sh-2: 0 14px 40px rgba(0, 0, 0, .5);
+    --sh-3: 0 30px 80px rgba(0, 0, 0, .65);
+
+    /* движение */
+    --ease: .3s cubic-bezier(.4, 0, .2, 1);
+    --ease-out: .6s cubic-bezier(.16, 1, .3, 1);
+
+    /* шрифт */
+    --font: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+        radial-gradient(1200px 600px at 12% -10%, rgba(124, 92, 255, .18) 0%, transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, rgba(77, 212, 255, .12) 0%, transparent 55%),
+        radial-gradient(800px 500px at 50% 110%, rgba(255, 90, 122, .10) 0%, transparent 60%),
+        var(--bg-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent-2);
+    text-decoration: none;
+    font-family: inherit !important;
+    transition: color var(--ease);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ============================================================
+   ВЕРХНЯЯ ПОЛОСА
+   ============================================================ */
+#topblock {
+    background: rgba(10, 12, 20, .72) !important;
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--line) !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#donntu {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    font-size: 13px;
+}
+
+#donntu a,
+#donntu a:visited {
+    color: var(--soft) !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: .01em;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    transition: all var(--ease);
+}
+
+#donntu a:hover {
+    color: var(--ink) !important;
+    background: rgba(255, 255, 255, .06) !important;
+    border-color: var(--line-2) !important;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#header {
+    position: relative;
+    max-width: 1120px;
+    margin: 34px auto 0 !important;
+    padding: 56px 56px !important;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    flex-wrap: wrap;
+    background:
+        radial-gradient(900px 500px at 88% -20%, rgba(124, 92, 255, .35), transparent 60%),
+        radial-gradient(700px 400px at -5% 120%, rgba(77, 212, 255, .28), transparent 60%),
+        linear-gradient(140deg, #0d1020 0%, #121731 55%, #161c3a 100%) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--r-xl) !important;
+    box-shadow: var(--sh-3) !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 75% 25%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 75% 25%, #000 0%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#header::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(255, 255, 255, .10), transparent 62%);
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#header > * { position: relative; z-index: 1; }
+
+#photomag {
+    border: none !important;
+    padding: 0 !important;
+    flex: 0 0 auto;
+}
+
+#photomag img {
+    width: 176px;
+    height: 232px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid rgba(255, 255, 255, .12) !important;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, .7),
+        0 0 0 1px rgba(255, 255, 255, .06) inset;
+    transition: transform var(--ease-out), box-shadow var(--ease);
+    filter: saturate(1.05) contrast(1.02);
+}
+
+#photomag img:hover {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.02);
+    box-shadow:
+        0 34px 80px rgba(0, 0, 0, .8),
+        0 0 0 1px rgba(255, 255, 255, .12) inset;
+}
+
+#headertext {
+    flex: 1 1 420px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.hdr,
+#header h1.hdr,
+#header h3.hdr {
+    margin: 0 !important;
+    font-family: inherit !important;
+    text-indent: 0 !important;
+    color: var(--soft) !important;
+    font-size: 14.5px !important;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: .005em;
+}
+
+/* светящаяся точка перед строками */
+#header h3.hdr::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 12px rgba(124, 92, 255, .8);
+    vertical-align: middle;
+    transform: translateY(-1px);
+}
+
+#header h1.hdr {
+    font-size: clamp(28px, 4vw, 42px) !important;
+    font-weight: 850 !important;
+    letter-spacing: -.03em;
+    line-height: 1.08;
+    margin-bottom: 14px !important;
+    background: linear-gradient(90deg, #ffffff 0%, #cdd4ff 50%, #7ee4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+    text-shadow: 0 2px 40px rgba(124, 92, 255, .35);
+}
+
+#header h1.hdr::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 5px;
+    margin-top: 18px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, transparent);
+    box-shadow: 0 6px 24px rgba(124, 92, 255, .55);
+}
+
+.hdr a,
+#header h3 a {
+    color: var(--accent-2) !important;
+    font-weight: 650;
+    border-bottom: 1px solid rgba(77, 212, 255, .35);
+    transition: all var(--ease);
+}
+
+.hdr a:hover,
+#header h3 a:hover {
+    color: #fff !important;
+    border-bottom-color: #fff;
+    text-shadow: 0 0 20px rgba(77, 212, 255, .6);
+}
+
+/* ============================================================
+   МЕНЮ
+   ============================================================ */
+#menu {
+    max-width: 1120px;
+    margin: 30px auto 0 !important;
+    padding: 0 28px !important;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.button {
+    position: relative;
+    display: inline-block;
+    padding: 13px 24px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, .05) !important;
+    backdrop-filter: blur(10px);
+    color: var(--ink) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    letter-spacing: .005em;
+    border: 1px solid var(--line) !important;
+    box-shadow: var(--sh-1) !important;
+    transition: all var(--ease) !important;
+    overflow: hidden;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-2) !important;
+    box-shadow: var(--sh-2) !important;
+    color: var(--ink) !important;
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+.button.colorfix,
+.colorfix:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow:
+        0 12px 30px rgba(124, 92, 255, .45),
+        0 0 0 1px rgba(255, 255, 255, .15) inset !important;
+    cursor: default;
+    transform: none;
+}
+
+.button.colorfix::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shine 3.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 60% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ============================================================
+   КОНТЕНТ
+   ============================================================ */
+#middleblock {
+    max-width: 1120px;
+    margin: 30px auto 56px !important;
+    padding: 0 28px !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+#maintext {
+    position: relative;
+    background: var(--surface) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--r-lg);
+    padding: 52px !important;
+    margin: 0 !important;
+    box-shadow: var(--sh-2);
+    font-family: inherit !important;
+    font-size: 15.5px !important;
+    line-height: 1.72 !important;
+    border: 1px solid var(--line) !important;
+    overflow: hidden;
+}
+
+#maintext::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    box-shadow: 0 4px 24px rgba(124, 92, 255, .5);
+}
+
+#maintext::after {
+    content: "";
+    position: absolute;
+    bottom: -140px;
+    left: -100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, .14), transparent 70%);
+    pointer-events: none;
+}
+
+#maintext > * { position: relative; z-index: 1; }
+
+#maintext > hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-2) 15%, var(--line-2) 85%, transparent);
+    margin: 40px 0;
+}
+
+#maintext h1 {
+    font-family: inherit !important;
+    font-size: clamp(22px, 2.6vw, 30px) !important;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    text-align: center;
+    color: var(--ink) !important;
+    margin: 0 0 34px !important;
+    position: relative;
+}
+
+#maintext h1::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 4px 16px rgba(77, 212, 255, .45);
+}
+
+#maintext h2,
+#maintext h3,
+.lib_h2 {
+    font-family: inherit !important;
+    color: var(--ink) !important;
+    text-indent: 0 !important;
+    margin: 28px 0 12px !important;
+    letter-spacing: -.015em;
+    font-weight: 750;
+}
+
+p {
+    font-family: inherit !important;
+    color: var(--soft) !important;
+    line-height: 1.72 !important;
+}
+
+/* ============================================================
+   ВИДЕО (details)
+   ============================================================ */
+details { display: block; }
+details > summary { list-style: none; position: relative; }
+details > summary::-webkit-details-marker { display: none; }
+
+details > summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 10px;
+    color: var(--accent-2);
+    font-size: 18px;
+    transition: transform var(--ease);
+    transform: translateY(1px);
+}
+
+details[open] > summary::before {
+    transform: rotate(90deg) translateY(0);
+}
+
+/* ============================================================
+   ТАБЛИЦА РЕЗЮМЕ
+   ============================================================ */
+table#resume {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface-solid);
+    box-shadow: var(--sh-1);
+}
+
+table#resume tr td {
+    padding: 20px 24px !important;
+    border-bottom: 1px solid var(--line) !important;
+    vertical-align: top;
+    background: transparent !important;
+    transition: background var(--ease);
+}
+
+table#resume tr:last-child td { border-bottom: none !important; }
+
+table#resume td.c1 {
+    position: relative;
+    width: 26% !important;
+    font-weight: 750 !important;
+    color: var(--muted) !important;
+    background: rgba(255, 255, 255, .025) !important;
+    border-right: 1px solid var(--line) !important;
+    text-align: left !important;
+    padding-right: 22px !important;
+    font-size: 11.5px !important;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    line-height: 1.55;
+}
+
+table#resume td.c1::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transform: scaleY(.4);
+    transition: all var(--ease);
+}
+
+table#resume tr:hover td.c1::before {
+    opacity: 1;
+    transform: scaleY(1);
+    box-shadow: 0 0 16px rgba(124, 92, 255, .7);
+}
+
+table#resume td.c2 {
+    width: 74% !important;
+    color: var(--ink-2) !important;
+    text-align: left !important;
+    background: transparent !important;
+    font-size: 15px !important;
+}
+
+table#resume tr:nth-child(even) td.c1 {
+    background: rgba(255, 255, 255, .04) !important;
+}
+
+table#resume tr:hover td.c1,
+table#resume tr:hover td.c2 {
+    background: var(--accent-soft) !important;
+}
+
+table#resume tr:hover td.c1 {
+    color: var(--accent-2) !important;
+}
+
+table#resume ol,
+table#resume ul {
+    margin: 10px 0 0 !important;
+    padding-left: 22px !important;
+}
+
+table#resume li {
+    font-family: inherit !important;
+    font-size: 15px !important;
+    color: var(--ink-2) !important;
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
+
+table#resume li::marker {
+    color: var(--accent-2);
+    font-weight: 700;
+}
+
+table#resume td a {
+    font-family: inherit !important;
+    font-size: 15px !important;
+    color: var(--accent-2) !important;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(77, 212, 255, .35);
+    transition: all var(--ease);
+}
+
+table#resume td a:hover {
+    color: #fff !important;
+    border-bottom-color: #fff;
+}
+
+/* ============================================================
+   ПОДВАЛ
+   ============================================================ */
+#menub {
+    max-width: 1120px;
+    margin: 0 auto 48px !important;
+    padding: 0 28px !important;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mitemb {
+    display: inline-block;
+    padding: 13px 24px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, .05) !important;
+    color: var(--ink) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    border: 1px solid var(--line) !important;
+    box-shadow: var(--sh-1) !important;
+    margin: 0 !important;
+    transition: all var(--ease) !important;
+}
+
+.mitemb:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-2) !important;
+    box-shadow: var(--sh-2) !important;
+    color: var(--ink) !important;
+    background: rgba(255, 255, 255, .08) !important;
+}
+
+/* ============================================================
+   АНИМАЦИИ
+   ============================================================ */
+#header, #menu, #maintext, #menub {
+    animation: rise .7s cubic-bezier(.16, 1, .3, 1) both;
+}
+#menu { animation-delay: .08s; }
+#maintext { animation-delay: .16s; }
+#menub { animation-delay: .24s; }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 820px) {
+    #header {
+        padding: 36px 26px !important;
+        gap: 28px;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 22px !important;
+        border-radius: 24px !important;
+    }
+
+    #photomag img {
+        width: 136px;
+        height: 180px;
+    }
+
+    #header h1.hdr {
+        font-size: 28px !important;
+    }
+
+    #header h1.hdr::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #header h3.hdr::before { display: none; }
+
+    #maintext { padding: 28px 20px !important; }
+
+    table#resume tr td { padding: 14px 16px !important; }
+
+    table#resume td.c1 {
+        width: 34% !important;
+        font-size: 11px !important;
+    }
+
+    #donntu {
+        justify-content: center;
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    table#resume,
+    table#resume tbody,
+    table#resume tr,
+    table#resume td {
+        display: block;
+        width: 100% !important;
+    }
+
+    table#resume td.c1 {
+        border-right: none !important;
+        border-bottom: 1px solid var(--line) !important;
+        padding-bottom: 10px !important;
+    }
+
+    table#resume td.c2 { padding-top: 10px !important; }
+
+    table#resume td.c1::before { display: none; }
+
+    #maintext { padding: 22px 16px !important; }
+}
+
+/* скроллбар */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb {
+    background: #2a3148;
+    border-radius: 10px;
+    border: 2px solid var(--bg-0);
+}
+::-webkit-scrollbar-thumb:hover { background: #3a4260; }
+
+/* ============================================================
+   ФИКС: белые инлайн-блоки и светлые ячейки в тёмной теме
+   ============================================================ */
+
+/* Карточка вокруг видео (инлайн: background-color: #f9f9fc; border: 1px solid #d0d0dc) */
+#maintext div[style*="background-color"] {
+    background: rgba(255, 255, 255, .04) !important;
+    border: 1px solid var(--line) !important;
+    box-shadow: var(--sh-1) !important;
+}
+
+/* Сам summary внутри details (инлайн: background: #e5e5ec; color: #1b005e) */
+#maintext details > summary,
+#maintext details > summary[style] {
+    background: rgba(255, 255, 255, .06) !important;
+    color: var(--ink) !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    border: 1px solid var(--line) !important;
+    transition: all var(--ease) !important;
+}
+
+#maintext details > summary:hover {
+    background: rgba(255, 255, 255, .1) !important;
+    border-color: var(--line-2) !important;
+}
+
+/* Подпись под видео */
+#maintext details p {
+    color: var(--soft) !important;
+}
+
+/* Таблица — на всякий случай перебиваем любые светлые фоны */
+table#resume,
+table#resume tr,
+table#resume td,
+table#resume th {
+    background-color: transparent !important;
+}
+
+table#resume {
+    background: var(--surface-solid) !important;
+}
+
+table#resume td.c1 {
+    background: rgba(255, 255, 255, .03) !important;
+    color: var(--muted) !important;
+}
+
+table#resume td.c2 {
+    background: transparent !important;
+    color: var(--ink-2) !important;
+}
+
+table#resume tr:nth-child(even) td.c1 {
+    background: rgba(255, 255, 255, .05) !important;
+}
+
+table#resume tr:hover td.c1,
+table#resume tr:hover td.c2 {
+    background: rgba(124, 92, 255, .14) !important;
+}
+
+table#resume tr:hover td.c1 {
+    color: var(--accent-2) !important;
+}
+
+/* Списки в таблице — тоже тёмные */
+table#resume li,
+table#resume ol li,
+table#resume ul li {
+    color: var(--ink-2) !important;
+}
+
+/* Ссылки в таблице */
+table#resume td a {
+    color: var(--accent-2) !important;
+}
+
+/* Если где-то остались белые hr или рамки */
+#maintext hr {
+    background: var(--line-2) !important;
+    border: none !important;
+}
+
+/* ============================================================
+   ФИКС ОТСТУПОВ: меню → карточка контента
+   ============================================================ */
+
+#menu {
+    margin-bottom: 28px !important;
+    padding-bottom: 0 !important;
+}
+
+#maintext {
+    margin-top: 0 !important; /* верхний зазор даёт меню, чтобы не задвоить */
+    margin-bottom: 0 !important;
+}
+
+/* На мобилках чуть поменьше */
+@media (max-width: 820px) {
+    #menu { margin-bottom: 20px !important; }
+}
