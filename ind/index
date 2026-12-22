@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Иванов Иван Иванович - Название индивидуального раздела</title>
+	<title>Вегнер Денис Валерьевич - Название индивидуального раздела</title>
 	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 	<link rel="stylesheet" type="text/css" href="../css/master_style.css">
 </head>
@@ -42,13 +42,17 @@
 
 	<header id="header">
 		<div id="photomag">
-			<a href="../ivanov_big.jpg"><img src="../photo.jpg" width="180" height="240" title="Магистр ДонНТУ Иванов Иван Иванович" alt="Магистр ДонНТУ Иванов Иван Иванович"></a>
+			<a href="ivanov_big.jpg">
+				<img src="photo.jpg" width="180" height="240" title="Магистр ДонНТУ Вегнер Денис Валерьевич" alt="Магистр ДонНТУ Вегнер Денис Валерьевич">
+			</a>
 		</div>
 		<div id="headertext">
-			<h1 class="hdr">Иванов Иван Иванович</h1>
-			<h3 class="hdr"><a href="http://fisp.iknt.donntu.ru/">Факультет интеллектуальных систем и программирования</a></h3>
-			<h3 class="hdr"><a href="http://ki.fknt.donntu.ru/">Кафедра компьютерной инженерии</a></h3>
-			<h3 class="hdr">Профиль: &laquo;Вычислительные машины, комплексы, системы и сети&raquo;</h3>
+			<h1 class="hdr">Вегнер Денис Валерьевич</h1>
+			<h3 class="hdr"><a href="http://fisp.iknt.donntu.ru/">Факультет интегрированных и мехатронных производств </a></h3>
+			<h3 class="hdr"><a href="http://ki.fknt.donntu.ru/">Кафедра транспортных систем и логистики имени И. Г. Штокмана</a></h3>
+				
+			<h3 class="hdr">Обоснование параметров приводного роликового конвейера для паллет массой 2 т&raquo;</h3>
+			<h3 class="hdr">Заведующий кафедрой «Транспортные системы и логистика им. И.Г. Штокмана», д.т.н., доцент Гутаревич Виктор Олегович</h3>
 		</div>
 	</header>
 
