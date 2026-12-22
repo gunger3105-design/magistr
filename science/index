@@ -43,7 +43,7 @@
 	<header id="header">
 		<div id="photomag">
 			<a href="ivanov_big.jpg">
-				<img src="photo.jpg" width="180" height="240" title="Магистр ДонНТУ Вегнер Денис Валерьевич" alt="Магистр ДонНТУ Вегнер Денис Валерьевич">
+				<img src="../photo.jpg" width="180" height="240" title="Магистр ДонНТУ Вегнер Денис Валерьевич" alt="Магистр ДонНТУ Вегнер Денис Валерьевич">
 			</a>
 		</div>
 		<div id="headertext">
